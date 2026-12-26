@@ -45,6 +45,19 @@ export type CreatePlacementInput = {
   status: string;
 };
 
+// An active placement shown to the signed-in foster, with the pet's basic
+// details. pet is null when the pet row can't be read.
+export type FosterPetPlacement = {
+  placementId: string;
+  startDate: string;
+  pet: {
+    id: string;
+    name: string;
+    species: string;
+    photoUrl: string | null;
+  } | null;
+};
+
 export type WeeklyUpdate = {
   id: string;
   placementId: string;

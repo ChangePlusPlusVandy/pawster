@@ -45,6 +45,12 @@ export default function Home() {
               Supply Request
             </Link>
             <Link
+              href="/weekly-update"
+              className="text-zinc-700 underline-offset-2 hover:underline dark:text-zinc-300"
+            >
+              Weekly Update
+            </Link>
+            <Link
               href="/staff/appointments"
               className="text-zinc-700 underline-offset-2 hover:underline dark:text-zinc-300"
             >
