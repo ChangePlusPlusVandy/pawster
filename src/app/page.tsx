@@ -2,6 +2,7 @@ import Link from "next/link";
 import { Suspense } from "react";
 import { connection } from "next/server";
 import { LogoutButton } from "@/components/logout-button";
+import { getCurrentProfile } from "@/lib/auth/get-current-profile";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
 
 async function UserSessionStatus() {
@@ -12,6 +13,7 @@ async function UserSessionStatus() {
   const {
     data: { user },
   } = await supabase.auth.getUser();
+  const isStaff = user ? (await getCurrentProfile())?.role === "staff" : false;
 
   return user ? (
     <div className="flex flex-col items-start gap-3">
@@ -19,6 +21,11 @@ async function UserSessionStatus() {
       <Link className="underline" href="/dashboard">
         Go to Dashboard
       </Link>
+      {isStaff && (
+        <Link className="underline" href="/staff/training">
+          Staff: Training progress
+        </Link>
+      )}
       <LogoutButton />
     </div>
   ) : (
@@ -49,6 +56,12 @@ export default function Home() {
               className="text-zinc-700 underline-offset-2 hover:underline dark:text-zinc-300"
             >
               Staff appointments
+            </Link>
+            <Link
+              href="/videos"
+              className="text-zinc-700 underline-offset-2 hover:underline dark:text-zinc-300"
+            >
+              Training Videos (must be logged in)
             </Link>
           </nav>
         </div>

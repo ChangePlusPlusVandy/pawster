@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import type { VideoSection, VideoResource } from "@/app/api/video-sections/route";
 
@@ -63,6 +64,21 @@ async function markComplete(resource_type: "video" | "article", resource_id: str
   } catch (err) {
     console.error("Failed to save progress:", err);
   }
+}
+
+function TopNav() {
+  const buttonClass =
+    "inline-flex items-center rounded-lg border border-gray-300 bg-white px-4 py-2 text-sm font-medium text-gray-700 shadow-sm hover:bg-gray-100 transition-colors";
+  return (
+    <nav className="mb-8 flex items-center justify-between gap-4">
+      <Link href="/" className={buttonClass}>
+        &larr; Back to Pawster
+      </Link>
+      <Link href="/dashboard" className={buttonClass}>
+        To Dashboard
+      </Link>
+    </nav>
+  );
 }
 
 export default function VideosPage() {
@@ -162,6 +178,7 @@ export default function VideosPage() {
     return (
       <main className="min-h-screen bg-gray-50 py-10 px-4">
         <div className="max-w-6xl mx-auto">
+          <TopNav />
           <h1 className="text-3xl font-bold text-gray-900 mb-2">Videos</h1>
           <p className="text-gray-400 mt-6">Loading...</p>
         </div>
@@ -172,6 +189,7 @@ export default function VideosPage() {
   return (
     <main className="min-h-screen bg-gray-50 py-10 px-4">
       <div className="max-w-6xl mx-auto">
+        <TopNav />
         <h1 className="text-3xl font-bold text-gray-900 mb-2">Videos</h1>
         <p className="text-gray-500 mb-6">Resources and guides for foster caregivers.</p>
 
