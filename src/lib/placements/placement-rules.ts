@@ -3,6 +3,7 @@ import type { Placement } from "@/types";
 
 export type ClosePlacementDecision = "close" | "noop";
 export type EditEndDateDecision = "edit" | "noop";
+export type ReopenPlacementDecision = "reopen" | "noop";
 
 // Shared date rules for any change to a placement's end date (close and edit).
 // All dates are YYYY-MM-DD strings, which compare correctly as plain strings.
@@ -40,11 +41,6 @@ export function checkClosePlacement(
     throw conflict("Placement is already closed with a different end date.");
   }
 
-  // Throws conflict if status isn't explicitly "active"
-  if (existing.status !== "active") {
-    throw conflict("Only active placements can be closed.");
-  }
-
   checkEndDate(existing.startDate, endDate, today);
 
   // every check passed -- set end_date and status "closed".
@@ -71,4 +67,15 @@ export function checkEditEndDate(
 
   // every check passed -- update end_date only.
   return "edit";
+}
+
+// Rules for reopening a closed placement (e.g. it was closed by mistake)
+export function checkReopenPlacement(existing: Placement): ReopenPlacementDecision {
+  // Already active - do nothing, so a repeated reopen is safe
+  if (existing.status === "active") {
+    return "noop";
+  }
+
+  // every check passed -- set status "active" and clear end_date.
+  return "reopen";
 }
